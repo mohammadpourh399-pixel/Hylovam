@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>نوا | مبدل هوشمند ارز</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#080c16;--panel:rgba(18,26,44,.82);--line:rgba(148,163,184,.16);--muted:#91a0b8;--text:#f4f7ff;--green:#42e6b3;--blue:#6b8cff;--red:#ff758f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(45,91,180,.23),transparent 35%),radial-gradient(ellipse at 90% 75%,rgba(22,173,133,.13),transparent 32%),var(--bg);padding:28px 16px 45px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{max-width:980px;margin:auto;position:relative}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#49e7ba,#527cff);display:grid;place-items:center;color:#07121d;font-size:25px;font-weight:900;box-shadow:0 8px 30px #42e6b333}.brand h1{font-size:21px;margin:0;font-weight:800}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.live{border:1px solid #42e6b34a;background:#42e6b311;color:var(--green);padding:8px 12px;border-radius:30px;font-size:12px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.hero{text-align:center;margin:15px 0 25px}.hero h2{font-size:clamp(25px,5vw,39px);margin:0 0 8px;font-weight:800;letter-spacing:-1px}.hero h2 span{background:linear-gradient(90deg,#4be7bb,#7e9aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{margin:0;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:24px;backdrop-filter:blur(18px);box-shadow:0 24px 80px #0005}.amount-label{font-size:12px;color:var(--muted);margin:0 0 10px}.amount-input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font:700 clamp(28px,6vw,42px) 'Vazirmatn';direction:ltr;text-align:right;padding:0}.amount-input::placeholder{color:#536079}
+.conversion-grid{display:grid;grid-template-columns:1fr 54px 1fr;gap:13px;align-items:end;margin-top:22px}.currency-box{min-width:0}.currency-select{width:100%;height:62px;border:1px solid var(--line);background:#10182a;color:var(--text);border-radius:15px;padding:0 14px;font:600 15px 'Vazirmatn';outline:none}.currency-select:focus,.amount-input:focus{border-color:#6b8cff}.swap{width:48px;height:48px;border-radius:15px;border:1px solid #6b8cff55;background:#6b8cff18;color:#a9baff;font-size:23px;cursor:pointer;transition:.2s}.swap:hover{transform:rotate(180deg);background:#6b8cff33}.result{margin-top:22px;border:1px solid #42e6b333;background:linear-gradient(120deg,#42e6b310,#6b8cff10);border-radius:18px;padding:18px}.result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px}.result-value{font-size:clamp(25px,5vw,36px);font-weight:800;color:var(--green);direction:ltr;text-align:right;overflow-wrap:anywhere;margin:8px 0 2px}.rate-line{font-size:12px;color:var(--muted);direction:ltr;text-align:right}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:11px}.status{display:inline-flex;align-items:center;gap:6px}.status:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%}
+.tools{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#121c30;color:#dce5f8;border-radius:12px;padding:10px 14px;font:500 12px 'Vazirmatn';cursor:pointer}.btn:hover{border-color:#6b8cff88}.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 2px 13px}.section-title h3{margin:0;font-size:16px}.section-title span{font-size:11px;color:var(--muted)}
+.market{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.market-item{background:#111a2b;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.market-item .name{font-size:12px;color:var(--muted)}.market-item strong{display:block;font-size:17px;margin:5px 0;direction:ltr;text-align:right;overflow-wrap:anywhere}.market-item small{font-size:10px;color:var(--muted)}
+.note{margin-top:18px;color:#8593aa;font-size:11px;line-height:2}.note a{color:#9bb1ff;text-decoration:none}.error{display:none;margin-top:12px;padding:11px 13px;border-radius:12px;background:#ff758f12;border:1px solid #ff758f44;color:#ff9bad;font-size:12px;line-height:1.8}.loading{opacity:.65}
+@media(max-width:620px){body{padding:18px 12px 35px}.card{padding:17px;border-radius:20px}.conversion-grid{grid-template-columns:1fr 42px 1fr;gap:7px}.currency-select{padding:0 7px;font-size:12px;height:57px}.swap{width:40px;height:40px;font-size:19px}.market{grid-template-columns:repeat(2,1fr)}.top{margin-bottom:20px}.brand h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">↗</div><div><h1>نــوا | NOVA</h1><p>مبدل هوشمند ارز و دارایی</p></div></div>
+    <div class="live"><span class="dot"></span><span id="liveText">در حال اتصال...</span></div>
+  </header>
+  <div class="hero"><h2>تبدیل ارز، <span>بدون مرز</span></h2><p>نرخ‌های مرجع جهانی و بازار آزاد ایران در یکجا</p></div>
+
+  <main class="card" id="app">
+    <p class="amount-label">مقدار موردنظر برای تبدیل</p>
+    <input class="amount-input" id="amount" type="number" min="0" step="any" value="1" inputmode="decimal" aria-label="مقدار">
+    <div class="conversion-grid">
+      <div class="currency-box"><p class="amount-label">از این ارز</p><select class="currency-select" id="from"></select></div>
+      <button class="swap" id="swap" title="جابه‌جایی ارزها">⇄</button>
+      <div class="currency-box"><p class="amount-label">به این ارز</p><select class="currency-select" id="to"></select></div>
+    </div>
+    <div class="result">
+      <div class="result-top"><span>مقدار تبدیل‌شده</span><span id="pair">—</span></div>
+      <div class="result-value" id="result">در حال دریافت نرخ‌ها...</div>
+      <div class="rate-line" id="rate">—</div>
+    </div>
+    <div class="meta"><span class="status" id="status">اتصال به منابع نرخ ارز</span><span id="updated">زمان به‌روزرسانی: —</span></div>
+    <div class="tools"><button class="btn" id="refresh">⟳ بروزرسانی نرخ‌ها</button><button class="btn" id="copy">کپی نتیجه</button></div>
+    <div class="error" id="error"></div>
+  </main>
+
+  <div class="section-title"><h3>نمای کلی بازار</h3><span>قیمت به تومان</span></div>
+  <section class="market" id="market">
+    <div class="market-item"><div class="name">دلار آمریکا</div><strong>—</strong><small>در انتظار داده</small></div>
+    <div class="market-item"><div class="name">یورو</div><strong>—</strong><small>در انتظار داده</small></div>
+    <div class="market-item"><div class="name">بیت‌کوین</div><strong>—</strong><small>در انتظار داده</small></div>
+    <div class="market-item"><div class="name">تتر</div><strong>—</strong><small>در انتظار داده</small></div>
+    <div class="market-item"><div class="name">درهم امارات</div><strong>—</strong><small>در انتظار داده</small></div>
+    <div class="market-item"><div class="name">طلا ۱۸ عیار</div><strong>—</strong><small>در انتظار داده</small></div>
+  </section>
+  <p class="note">منابع: <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> برای نرخ‌های مرجع جهانی و <a href="https://nerkhara.com/" target="_blank" rel="noopener">NerkhAra</a> برای بازار آزاد ایران، رمزارزها و دارایی‌های محلی. نرخ‌ها قیمت پیشنهادی معامله نیستند و ممکن است با صرافی‌ها تفاوت داشته باشند. داده‌های بازار ایران معمولاً هر ۱۰ دقیقه بازسازی می‌شوند؛ نرخ‌های جهانی بر اساس آخرین داده منتشرشده منابع هستند.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const faNames = {
+ USD:"دلار آمریکا",EUR:"یورو",GBP:"پوند بریتانیا",TRY:"لیر ترکیه",AED:"درهم امارات",CNY:"یوآن چین",
+ JPY:"ین ژاپن",CHF:"فرانک سوئیس",CAD:"دلار کانادا",AUD:"دلار استرالیا",NZD:"دلار نیوزیلند",
+ RUB:"روبل روسیه",INR:"روپیه هند",PKR:"روپیه پاکستان",SAR:"ریال عربستان",KWD:"دینار کویت",
+ QAR:"ریال قطر",OMR:"ریال عمان",IQD:"دینار عراق",AFN:"افغانی افغانستان",AZN:"منات آذربایجان",
+ AMD:"درام ارمنستان",GEL:"لاری گرجستان",SGD:"دلار سنگاپور",HKD:"دلار هنگ‌کنگ",KRW:"وون کره جنوبی",
+ SEK:"کرون سوئد",NOK:"کرون نروژ",DKK:"کرون دانمارک",BRL:"رئال برزیل",MXN:"پزوی مکزیک",
+ ZAR:"رند آفریقای جنوبی",THB:"بات تایلند",MYR:"رینگیت مالزی",IDR:"روپیه اندونزی",PLN:"زلوتی لهستان",
+ CZK:"کرون چک",HUF:"فورینت مجارستان",ILS:"شِکِل اسرائیل",UAH:"گریونا اوکراین",TWD:"دلار تایوان",
+ BTC:"بیت‌کوین",ETH:"اتریوم",SOL:"سولانا",XRP:"ریپل",BNB:"بایننس کوین",DOGE:"دوج‌کوین",
+ TON:"تون‌کوین",TRX:"ترون",ADA:"کاردانو",LTC:"لایت‌کوین",BCH:"بیت‌کوین کش",DOT:"پولکادات",
+ USDT:"تتر",IRT:"تومان"
+};
+const nerkhNames = {
+ usd:"دلار آمریکا (بازار آزاد)",eur:"یورو (بازار آزاد)",gbp:"پوند بریتانیا",cny:"یوآن چین",aed:"درهم امارات",
+ qar:"ریال قطر",sar:"ریال عربستان",kwd:"دینار کویت",omr:"ریال عمان",bhd:"دینار بحرین",iqd:"دینار عراق",
+ try:"لیر ترکیه",lbp:"لیره لبنان",syp:"لیره سوریه",afn:"افغانی افغانستان",jpy:"ین ژاپن",chf:"فرانک سوئیس",
+ dkk:"کرون دانمارک",sek:"کرون سوئد",nok:"کرون نروژ",aud:"دلار استرالیا",cad:"دلار کانادا",nzd:"دلار نیوزیلند",
+ rub:"روبل روسیه",inr:"روپیه هند",pkr:"روپیه پاکستان",myr:"رینگیت مالزی",sgd:"دلار سنگاپور",hkd:"دلار هنگ‌کنگ",
+ thb:"بات تایلند",idr:"روپیه اندونزی",krw:"وون کره جنوبی",azn:"منات آذربایجان",amd:"درام ارمنستان",
+ gel:"لاری گرجستان",kzt:"تنگه قزاقستان",brl:"رئال برزیل",mxn:"پزوی مکزیک",zar:"رند آفریقای جنوبی",
+ uah:"گریونا اوکراین",btc:"بیت‌کوین",eth:"اتریوم",sol:"سولانا",xrp:"ریپل",dot:"پولکادات",
+ bnb:"بایننس کوین",doge:"دوج‌کوین",ltc:"لایت‌کوین",trx:"ترون",ada:"کاردانو",ton:"تون‌کوین",bch:"بیت‌کوین کش",
+ usdt:"تتر", "gold-18k":"طلای ۱۸ عیار", "gold-24k":"طلای ۲۴ عیار", "gold-mesghal":"مثقال طلا",
+ "coin-emami":"سکه امامی", "coin-bahar-azadi":"سکه بهار آزادی", "coin-half":"نیم‌سکه",
+ "coin-quarter":"ربع‌سکه", "coin-gram":"سکه یک گرمی",xau:"اونس طلا",xag:"اونس نقره",
+ "silver-999":"نقره ۹۹۹",brent:"نفت برنت",wti:"نفت WTI"
+};
+let assets = {}, assetList = [], sourceDate = "", lastResult = "";
+const number = n => new Intl.NumberFormat("fa-IR",{maximumFractionDigits:6}).format(n);
+const money = n => new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2}).format(n);
+function addAsset(code,name,toman,kind="currency",extra=""){
+ if(Number.isFinite(toman) && toman>0) assets[code]={code,name,toman,kind,extra};
+}
+function optionLabel(a){return `${a.name} (${a.code})`;}
+function fillSelects(){
+ assetList=Object.values(assets).sort((a,b)=>{
+   const rank=x=>x.code==="USD"?0:x.code==="EUR"?1:x.code==="IRT"?2:x.kind==="crypto"?4:3;
+   return rank(a)-rank(b)||a.name.localeCompare(b.name,"fa");
+ });
+ const oldFrom=$("from").value,oldTo=$("to").value;
+ for(const id of ["from","to"]){
+  const sel=$(id);sel.innerHTML="";
+  const groups={currency:document.createElement("optgroup"),crypto:document.createElement("optgroup"),other:document.createElement("optgroup")};
+  groups.currency.label="ارزهای رسمی و بازار";groups.crypto.label="رمزارزها";groups.other.label="طلا و دارایی‌ها";
+  assetList.forEach(a=>{const o=document.createElement("option");o.value=a.code;o.textContent=optionLabel(a);(a.kind==="crypto"?groups.crypto:a.kind==="other"?groups.other:groups.currency).appendChild(o)});
+  Object.values(groups).forEach(g=>{if(g.children.length)sel.appendChild(g)});
+ }
+ $("from").value=assets[oldFrom]?oldFrom:(assets.USD?"USD":assetList[0]?.code);
+ $("to").value=assets[oldTo]?oldTo:(assets.IRT?"IRT":assetList[1]?.code);
+}
+async function getJSON(url){
+ const r=await fetch(url,{cache:"no-store"});
+ if(!r.ok)throw new Error("پاسخ ناموفق از منبع نرخ ارز ("+r.status+")");
+ return r.json();
+}
+async function loadRates(){
+ $("app").classList.add("loading");$("error").style.display="none";$("liveText").textContent="در حال دریافت نرخ‌ها...";
+ let localOK=false,globalOK=false,errors=[];
+ try{
+  const data=await getJSON("https://nerkhara.com/api/v1/latest.json");
+  const items=data.items||[];
+  const byId={};items.forEach(x=>byId[x.id]=x);
+  const usd=byId.usd?.price, usdt=byId.usdt?.price;
+  if(usd>0){
+   addAsset("USD","دلار آمریکا",usd,"currency","بازار آزاد تهران");
+   addAsset("IRT","تومان",1,"currency","واحد پایه بازار ایران");
+  }
+  if(usdt>0)addAsset("USDT","تتر",usdt,"crypto");
+  for(const item of items){
+   if(!item.price || item.id==="usd" || item.id==="usdt")continue;
+   const unit=String(item.unit||"").toUpperCase();
+   let toman=null,kind="currency";
+   if(unit==="IRT")toman=item.price;
+   else if(unit==="USD" && usd)toman=item.price*usd;
+   else if(unit==="USDT" && usdt)toman=item.price*usdt;
+   if(!toman)continue;
+   if(["btc","eth","sol","xrp","dot","paxg","bnb","doge","ltc","trx","ada","ton","bch"].includes(item.id))kind="crypto";
+   else if(item.id.startsWith("gold")||item.id.startsWith("coin")||["xau","xag","xpt","xpd","silver-999","brent","brent-spot","opec-basket","wti","wti-spot","natural-gas"].includes(item.id))kind="other";
+   const code=item.id.toUpperCase();
+   addAsset(code, nerkhNames[item.id]||item.name?.fa||item.name?.en||code,toman,kind,item.updated_utc||"");
+  }
+  sourceDate=data.generated_utc||"";localOK=!!usd;
+  if(!localOK)errors.push("نرخ بازار ایران در دسترس نبود.");
+ }catch(e){errors.push("بازار ایران: "+e.message)}
+ try{
+  const [currencies, rates]=await Promise.all([
+   getJSON("https://api.frankfurter.dev/v1/currencies"),
+   getJSON("https://api.frankfurter.dev/v1/latest?base=USD")
+  ]);
+  const usdToman=assets.USD?.toman;
+  if(usdToman){
+   Object.entries(rates.rates||{}).forEach(([code,perUsd])=>{
+    if(!assets[code] && perUsd>0){
+     const label=faNames[code]||currencies[code]||code;
+     addAsset(code,label,usdToman/perUsd,"currency","نرخ مرجع جهانی");
+    }
+   });
+  }else{
+   addAsset("USD","دلار آمریکا",1,"currency","واحد پایه نرخ مرجع جهانی");
+   Object.entries(rates.rates||{}).forEach(([code,perUsd])=>{
+    if(perUsd>0)addAsset(code,faNames[code]||currencies[code]||code,1/perUsd,"currency","نرخ مرجع نسبت به دلار");
+   });
+  }
+  globalOK=true;
+  if(!sourceDate)sourceDate=rates.date||"";
+ }catch(e){errors.push("نرخ جهانی: "+e.message)}
+ fillSelects();render();
+ $("app").classList.remove("loading");
+ if(localOK||globalOK){
+  $("liveText").textContent="داده دریافت شد";
+  $("status").textContent=(localOK&&globalOK)?"اتصال به دو منبع فعال":"اتصال به یک منبع فعال";
+ }else{
+  $("liveText").textContent="اختلال در اتصال";$("status").textContent="دریافت نرخ‌ها ناموفق بود";
+ }
+ if(errors.length){$("error").textContent=errors.join(" ");$("error").style.display="block"}
+ $("updated").textContent="آخرین داده: "+(sourceDate||"زمان اعلام‌نشده");
+}
+function render(){
+ const from=assets[$("from").value],to=assets[$("to").value],amount=Number($("amount").value);
+ if(!from||!to){$("result").textContent="ارز انتخاب‌شده موجود نیست";return}
+ $("pair").textContent=from.code+" ← "+to.code;
+ if(!Number.isFinite(amount)||amount<0){$("result").textContent="مبلغ معتبر وارد کنید";$("rate").textContent="";return}
+ const value=amount*from.toman/to.toman;
+ $("result").textContent=money(value)+" "+to.code;
+ $("rate").textContent=`۱ ${from.code} = ${money(from.toman/to.toman)} ${to.code}`;
+ lastResult=`${amount} ${from.code} = ${value} ${to.code}`;
+}
+function renderMarket(){
+ const ids=["USD","EUR","BTC","USDT","AED","GOLD-18K"];
+ $("market").innerHTML=ids.map(id=>{
+  const a=assets[id];return `<div class="market-item"><div class="name">${a?a.name:(id==="GOLD-18K"?"طلای ۱۸ عیار":id)}</div><strong>${a?money(a.toman):"—"}</strong><small>${a?"تومان": "در این منبع موجود نیست"}</small></div>`;
+ }).join("");
+}
+const originalRender=render;
+render=function(){originalRender();renderMarket()};
+$("amount").addEventListener("input",render);
+$("from").addEventListener("change",render);$("to").addEventListener("change",render);
+$("swap").addEventListener("click",()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;render()});
+$("refresh").addEventListener("click",loadRates);
+$("copy").addEventListener("click",async()=>{
+ if(!lastResult)return;
+ try{await navigator.clipboard.writeText(lastResult);$("copy").textContent="کپی شد ✓";setTimeout(()=>$("copy").textContent="کپی نتیجه",1600)}
+ catch(e){$("copy").textContent="کپی در این مرورگر پشتیبانی نشد"}
+});
+loadRates();
+setInterval(loadRates,600000);
+</script>
+</body>
+</html>
